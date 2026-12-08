@@ -1,0 +1,78 @@
+---
+interface Props {
+  posts: any[];
+  demoTotal: number;
+  activeTag?: string;
+  activeMonth?: string;
+}
+
+const { posts, demoTotal, activeTag, activeMonth } = Astro.props;
+
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+const archiveMap = new Map<string, number>();
+posts.forEach((post) => {
+  const date = post.data.date;
+  const key = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}`;
+  archiveMap.set(key, (archiveMap.get(key) ?? 0) + 1);
+});
+const archive = [...archiveMap.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+---
+
+<aside class="side">
+  <section class="side-block">
+    <h2 class="block-title">关于</h2>
+    <p>
+      付超俊 · 全栈开发工程师（Agent 方向）· 成都。现在在 ShopChief
+      做电商 Agent 运行时与商家工具。
+    </p>
+    <a class="btn" href="/about/">关于我</a>
+  </section>
+
+  <section class="side-block">
+    <h2 class="block-title">标签</h2>
+    <div class="tag-list">
+      {
+        tags.map((tag) => (
+          <a
+            class="btn"
+            href={`/blog/?tag=${encodeURIComponent(tag)}`}
+            aria-current={activeTag === tag ? 'true' : undefined}
+          >
+            #{tag}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="side-block">
+    <h2 class="block-title">归档</h2>
+    <ul class="archive">
+      {
+        archive.map(([key, count]) => (
+          <li>
+            <a
+              href={`/blog/?month=${key}`}
+              aria-current={activeMonth === key ? 'true' : undefined}
+            >
+              <span>{key}</span>
+              <span>{count} 篇</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="side-block">
+    <h2 class="block-title">订阅</h2>
+    <a class="btn" href="/rss.xml">RSS</a>
+  </section>
+
+  <section class="side-block">
+    <h2 class="block-title">实验室</h2>
+    <p>{demoTotal} 件可交互的前端 demo。</p>
+    <a class="btn" href="/demos/">去看看</a>
+  </section>
+</aside>

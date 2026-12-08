@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const demos = (await getCollection('demos')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const tags = ['全部', ...new Set(demos.flatMap((demo) => demo.data.tags))];
+---
+
+<Base
+  title="实验室 — RAISE EXCEPTION"
+  description="前端交互与数据可视化 demo 存档：把遇到的好设计拆开，重写成可交互的实现。"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>实验室</h1>
+      <p>
+        把遇到的好前端设计拆开，重新写一遍，存进这里。缩略图是 demo 的实时运行画面，不是截图——改了
+        demo，缩略图跟着变。
+      </p>
+    </div>
+
+    <nav class="filters" aria-label="按标签筛选">
+      {
+        tags.map((tag, index) => (
+          <button
+            class:list={['btn', { 'is-active': index === 0 }]}
+            type="button"
+            data-filter={tag}
+          >
+            {tag}
+          </button>
+        ))
+      }
+    </nav>
+
+    <section class="grid" aria-label="作品列表">
+      {
+        demos.map((demo, index) => (
+          <a
+            class="card"
+            href={`/demos/${demo.id}/`}
+            data-tags={demo.data.tags.join('|')}
+            aria-label={`${demo.data.title}，打开演示`}
+          >
+            <div class="thumb">
+              <iframe
+                src={`/demos/${demo.id}/`}
+                loading="lazy"
+                tabindex="-1"
+                aria-hidden="true"
+                title=""
+              />
+            </div>
+            <div class="meta">
+              <span class="idx">{String(index + 1).padStart(2, '0')}</span>
+              <span class="title">{demo.data.title}</span>
+              <span class="tags">
+                {demo.data.tags.map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+
+    <p class="empty" hidden>这个标签下还没有作品。</p>
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.card[data-tags]');
+  const empty = document.querySelector<HTMLElement>('.empty');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const tag = button.dataset.filter ?? '全部';
+
+      buttons.forEach((item) =>
+        item.classList.toggle('is-active', item === button),
+      );
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const cardTags = (card.dataset.tags ?? '').split('|');
+        const show = tag === '全部' || cardTags.includes(tag);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.hidden = visible > 0;
+    });
+  });
+</script>

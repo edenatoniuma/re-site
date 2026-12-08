@@ -12,4 +12,22 @@ const demos = defineCollection({
   }),
 });
 
-export const collections = { demos };
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    tags: z.array(z.string()),
+    project: z.string().optional(),
+    draft: z.boolean().default(false),
+    cover: z.object({
+      kind: z.enum(['trace', 'release', 'pipeline', 'tenant']),
+      colorA: z.string(),
+      colorB: z.string(),
+      seed: z.number().default(1),
+    }),
+  }),
+});
+
+export const collections = { demos, posts };

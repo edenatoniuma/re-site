@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate, sortPosts } from '../../utils/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const cover = post.data.cover;
+const toc = headings.filter((item) => item.depth === 2 || item.depth === 3);
+
+const all = sortPosts(await getCollection('posts'));
+const index = all.findIndex((item) => item.id === post.id);
+const newer = all[index - 1];
+const older = all[index + 1];
+---
+
+<Base
+  title={`${post.data.title} — RAISE EXCEPTION`}
+  description={post.data.summary}
+>
+  <div class="wrap post-layout">
+    <article class="post">
+      <h1>{post.data.title}</h1>
+
+      <p class="post-meta">
+        <span>{formatDate(post.data.date)}</span>
+        {post.data.project && <span>· {post.data.project}</span>}
+        {
+          post.data.tags.map((tag) => (
+            <a href={`/blog/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+          ))
+        }
+        {post.data.draft && <span class="badge">草稿</span>}
+      </p>
+
+      <div
+        class="post-cover cover"
+        style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}
+      >
+        <div
+          class="cover-fx"
+          data-fx="cover"
+          data-kind={cover.kind}
+          data-seed={cover.seed}
+        ></div>
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <nav class="post-nav" aria-label="上下篇">
+        {
+          newer ? (
+            <a class="btn" href={`/blog/${newer.id}/`}>
+              <small>← 更新的一篇</small>
+              <b>{newer.data.title}</b>
+            </a>
+          ) : (
+            <a class="btn" href="/blog/">
+              <small>←</small>
+              <b>全部文章</b>
+            </a>
+          )
+        }
+        {
+          older ? (
+            <a class="btn" href={`/blog/${older.id}/`}>
+              <small>更早的一篇 →</small>
+              <b>{older.data.title}</b>
+            </a>
+          ) : (
+            <a class="btn" href="/blog/">
+              <small>→</small>
+              <b>全部文章</b>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length > 0 && (
+        <aside class="toc">
+          <h2 class="block-title">目录</h2>
+          <ul>
+            {toc.map((item) => (
+              <li class={item.depth === 3 ? 'toc-sub' : undefined}>
+                <a href={`#${item.slug}`}>{item.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/ascii';
+</script>

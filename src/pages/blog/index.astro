@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import Side from '../../components/Side.astro';
+import { getCollection } from 'astro:content';
+import { sortPosts } from '../../utils/format';
+
+const posts = sortPosts(await getCollection('posts'));
+const demoTotal = (await getCollection('demos')).length;
+---
+
+<Base
+  title="文章 — RAISE EXCEPTION"
+  description="付超俊写 Agent 运行时、可观测性、发布流程与工程实践的短文。"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>文章</h1>
+      <p>写实际做过的东西。每一篇都对应一段真实发生的工程决策，包括当时为什么这么选。</p>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <main>
+      <div class="stream-head">
+        <h2 class="block-title" id="stream-title">全部文章</h2>
+        <a class="btn" id="clear-filter" href="/blog/" hidden>清除筛选</a>
+      </div>
+      {posts.map((post) => <Entry post={post} />)}
+      <p class="empty" hidden>这个筛选条件下没有文章。</p>
+    </main>
+
+    <Side posts={posts} demoTotal={demoTotal} />
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/ascii';
+
+  const params = new URLSearchParams(location.search);
+  const tag = params.get('tag');
+  const month = params.get('month');
+  const entries = [...document.querySelectorAll<HTMLElement>('.entry')];
+  const empty = document.querySelector<HTMLElement>('.empty');
+  const clear = document.querySelector<HTMLElement>('#clear-filter');
+  const title = document.querySelector<HTMLElement>('#stream-title');
+
+  let visible = 0;
+  entries.forEach((entry) => {
+    const tags = (entry.dataset.tags ?? '').split('|');
+    const okTag = !tag || tags.includes(tag);
+    const okMonth = !month || entry.dataset.month === month;
+    const show = okTag && okMonth;
+    entry.hidden = !show;
+    if (show) visible += 1;
+  });
+
+  if (empty) empty.hidden = visible > 0;
+
+  if (tag || month) {
+    if (clear) clear.hidden = false;
+    if (title) title.textContent = tag ? `#${tag}` : `${month} 归档`;
+  }
+</script>

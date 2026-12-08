@@ -8,8 +8,17 @@ interface Props {
 
 const {
   title = 'RAISE EXCEPTION',
-  description = '把遇到的好前端设计，拆开、重写、存档。',
+  description = '付超俊 · 全栈开发工程师（Agent 方向）· 成都｜ShopChief Agent 运行时与商家工具 ｜ FestiMoment 独立产品',
 } = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/blog/', label: '文章' },
+  { href: '/demos/', label: '实验室' },
+  { href: '/about/', label: '关于' },
+];
+const isCurrent = (href: string) => path.startsWith(href);
+const canonical = Astro.site ? new URL(path, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -19,7 +28,14 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="RAISE EXCEPTION" href="/rss.xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,6 +45,35 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="mark" href="/">RAISE EXCEPTION</a>
+        <nav class="nav" aria-label="主导航">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
     <slot />
+
+    <footer class="wrap foot">
+      <span>RAISE EXCEPTION — 付超俊</span>
+      <span class="foot-links">
+        <a href="https://github.com/edenatoniuma">GitHub</a>
+        <a href="mailto:contact@raise-exception.com">contact@raise-exception.com</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/llms.txt">llms.txt</a>
+        <span>{new Date().getFullYear()}</span>
+      </span>
+    </footer>
   </body>
 </html>

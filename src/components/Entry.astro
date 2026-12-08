@@ -1,0 +1,31 @@
+---
+import { formatDate } from '../utils/format';
+
+interface Props {
+  post: any;
+}
+
+const { post } = Astro.props;
+const cover = post.data.cover;
+const month = `${post.data.date.getFullYear()}.${String(post.data.date.getMonth() + 1).padStart(2, '0')}`;
+---
+
+<article class="entry" data-tags={post.data.tags.join('|')} data-month={month}>
+  <a class="entry-link" href={`/blog/${post.id}/`}>
+    <div>
+      <h3 class="entry-title">{post.data.title}</h3>
+      <p class="entry-meta">
+        <span>{formatDate(post.data.date)}</span>
+        {post.data.project && <span>· {post.data.project}</span>}
+        {post.data.draft && <span class="badge">草稿</span>}
+        <span class="entry-go" aria-hidden="true">→</span>
+      </p>
+      <p class="entry-summary">{post.data.summary}</p>
+    </div>
+    <div
+      class="entry-thumb cover"
+      style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}
+      aria-hidden="true"
+    ></div>
+  </a>
+</article>

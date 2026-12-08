@@ -1,0 +1,15 @@
+# RAISE EXCEPTION
+
+> 付超俊的个人网站。全栈开发工程师（Agent 方向），成都。
+> 在 ShopChief 负责电商 Agent 运行时与商家工具，独立开发并运营节日贺卡工具 FestiMoment。
+
+## 栏目
+
+- [文章](https://re.raise-exception.com/blog/)：Agent 运行时、可观测性、发布流程与工程实践的短文
+- [实验室](https://re.raise-exception.com/demos/)：前端交互与数据可视化 demo 存档，均可交互
+- [关于](https://re.raise-exception.com/about/)：工作经历、代表项目与联系方式
+
+## 联系方式
+
+- 邮箱：contact@raise-exception.com
+- GitHub：https://github.com/edenatoniuma

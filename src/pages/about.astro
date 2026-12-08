@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jobs = [
+  {
+    period: '2026.08 至今',
+    role: 'AI 产品研发（Agent 与业务）',
+    org: 'ShopChief',
+    link: 'https://shopchief.ai/',
+    points: [
+      '负责电商 Agent 运行时与商家工具，使用团队包括洛克兄弟独立站团队。',
+      '商家工具接入：自研 Shopify、TikTok、Amazon 等平台的 15+ 个电商与营销连接器；开发 ShopChief MCP 服务、OAuth 店铺授权和命令行工具 agent-access（npm CLI）。',
+      'Agent 执行与沙箱：统一通用 Agent 与专用 Agent 的工具权限和执行流程，高风险操作经商家确认后执行；为 Daytona 沙箱实现创建超时自动恢复和残留实例回收。',
+      '可观测与排障：自建 Agent Trace 存档与查看器；基于 OpenTelemetry、Prometheus、Loki、Tempo 和 Grafana 搭建指标、日志与链路监控。',
+      '计费与长任务：为文本、图像和视频调用实现积分预留、结算与对账；视频任务按阶段保存状态。',
+      '生产发布：在 Railway 上设计蓝绿发布，用 HAProxy 切换流量，待旧版本中的对话和任务结束后再回收。',
+    ],
+  },
+  {
+    period: '2025.04 – 2026.06',
+    role: 'AI 平台后端开发',
+    org: '云通达科技有限公司',
+    points: [
+      '参与多租户 AI Agent 管理平台后端开发（FastAPI / SQLAlchemy / PostgreSQL / Redis / LangGraph）。',
+      '负责租户隔离、RBAC 与 API Key 鉴权。',
+      '负责 Agent 草稿 → 发布 → 版本恢复流程，以及运行时热更新。',
+    ],
+  },
+];
+
+const product = {
+  name: 'FestiMoment',
+  link: 'https://festimoment.com/',
+  points: [
+    '独立开发与运营的支持 10 种语言的节日贺卡工具（TanStack Start / Cloudflare Workers / R2 / Stripe）。',
+    '页面被 Google 收录约 10 天后，感恩节前后近三周累计获得 2,443 次展示、27 次点击，西语祝福语页当周平均排名 8.4。',
+    '将节日选题、素材查重、制作与验收做成 Codex 定时流程，分 8 批交付 28 款贺卡模板和 28 款照片模板。',
+    '为页面提供 llms.txt 和 Markdown 版本：11 月 4 日至 12 月 1 日，GPTBot 与 Meta 爬虫成功抓取 394 个 Markdown 网址，至少 564 次。',
+  ],
+};
+---
+
+<Base
+  title="关于 — RAISE EXCEPTION"
+  description="付超俊，全栈开发工程师（Agent 方向），成都。工作经历、代表项目与联系方式。"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>关于</h1>
+    </div>
+
+    <div class="about-top">
+      <div>
+        <p class="about-lede">做 Agent 的运行时和工具，也独立做过一个从零上线的产品。</p>
+        <p class="about-text">
+          我的工作重心是让 Agent 在生产环境里可靠地跑起来：任务怎么执行、失败怎么恢复、出了事怎么查、发布时怎么不打断正在进行的对话。这个网站里的文章和
+          demo 是同一件事的两面——一边写清楚，一边做出来。
+        </p>
+      </div>
+
+      <div class="cardbox">
+        <span class="corner tl">+</span>
+        <span class="corner tr">+</span>
+        <span class="corner bl">+</span>
+        <span class="corner br">+</span>
+        <p class="name">付超俊</p>
+        <dl>
+          <dt>岗位</dt>
+          <dd>全栈开发工程师（Agent 方向）</dd>
+          <dt>城市</dt>
+          <dd>成都</dd>
+          <dt>邮箱</dt>
+          <dd><a href="mailto:contact@raise-exception.com">contact@raise-exception.com</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/edenatoniuma">edenatoniuma</a></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <b>266</b>
+        <span>ShopChief 注册账号<br />截至 2026.12.04</span>
+      </div>
+      <div class="fact">
+        <b>956</b>
+        <span>次 Agent 运行<br />11.03 – 12.02，62 个账号</span>
+      </div>
+      <div class="fact">
+        <b>286</b>
+        <span>个上线版本<br />09.15 – 12.03</span>
+      </div>
+      <div class="fact">
+        <b>520</b>
+        <span>个提交<br />三个月，Codex / Claude Code</span>
+      </div>
+    </div>
+
+    <h2 class="block-title">工作经历</h2>
+    {
+      jobs.map((job) => (
+        <section class="job">
+          <div class="job-head">
+            <h3>
+              {job.role} · {job.link ? <a href={job.link}>{job.org}</a> : job.org}
+            </h3>
+            <span>{job.period}</span>
+          </div>
+          <ul>
+            {job.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <h2 class="block-title">独立产品</h2>
+    <section class="job">
+      <div class="job-head">
+        <h3><a href={product.link}>{product.name}</a></h3>
+        <span>独立开发与运营</span>
+      </div>
+      <ul>
+        {product.points.map((point) => (
+          <li>{point}</li>
+        ))}
+      </ul>
+    </section>
+
+    <h2 class="block-title">教育</h2>
+    <section class="job">
+      <div class="job-head">
+        <h3>重庆工程学院 · 智能科学与技术</h3>
+        <span>2021.08 – 2025.05</span>
+      </div>
+      <ul>
+        <li>全日制本科。</li>
+      </ul>
+    </section>
+  </div>
+</Base>
