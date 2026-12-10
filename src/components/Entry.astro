@@ -1,8 +1,10 @@
 ---
 import { formatDate } from '../utils/format';
+import type { CollectionEntry } from 'astro:content';
+import { thumbnailFrames } from '../utils/thumbnailFrames';
 
 interface Props {
-  post: any;
+  post: CollectionEntry<'posts'>;
 }
 
 const { post } = Astro.props;
@@ -26,6 +28,55 @@ const month = `${post.data.date.getFullYear()}.${String(post.data.date.getMonth(
       class="entry-thumb cover"
       style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}
       aria-hidden="true"
-    ></div>
+    >
+      <pre data-thumbnail={cover.kind}>{thumbnailFrames[cover.kind](0)}</pre>
+    </div>
   </a>
 </article>
+
+<style>
+  .entry-thumb {
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+  }
+
+  pre {
+    margin: 0;
+    color: color-mix(in srgb, var(--cover-b) 55%, var(--dark-ink));
+    font: 500 3.6cqi/1 var(--font-ui);
+    letter-spacing: 0;
+    user-select: none;
+  }
+</style>
+
+<script>
+  import { thumbnailFrames } from '../utils/thumbnailFrames';
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Map<HTMLElement, (time: number) => string>();
+  let timer: number | undefined;
+
+  function syncPlayback() {
+    window.clearInterval(timer);
+    if (document.hidden || reducedMotion.matches || !visible.size) return;
+    timer = window.setInterval(() => {
+      const time = performance.now() / 1000;
+      for (const [element, frame] of visible) element.textContent = frame(time);
+    }, 100);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const element = entry.target as HTMLElement;
+      const kind = element.dataset.thumbnail as keyof typeof thumbnailFrames;
+      if (entry.isIntersecting) visible.set(element, thumbnailFrames[kind]);
+      else visible.delete(element);
+    }
+    syncPlayback();
+  });
+
+  document.querySelectorAll('[data-thumbnail]').forEach((element) => observer.observe(element));
+  reducedMotion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+</script>
