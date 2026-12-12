@@ -22,6 +22,11 @@ const posts = defineCollection({
     project: z.string().optional(),
     draft: z.boolean().default(false),
     cover: z.object({
+      song: z.object({
+        title: z.string(),
+        artist: z.string(),
+        album: z.string(),
+      }).optional(),
       kind: z.enum(['trace', 'release', 'pipeline', 'tenant']),
       colorA: z.string(),
       colorB: z.string(),

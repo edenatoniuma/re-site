@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  cover: CollectionEntry<'posts'>['data']['cover'];
+  song: NonNullable<Props['cover']['song']>;
+  large?: boolean;
+}
+const { cover, song, large = false } = Astro.props;
+---
+
+<div class:list={['song-cover', 'cover', { large }]} style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}>
+  <strong>{song.title}</strong>
+  <span class="artist">{song.artist}</span>
+  <span class="album">《{song.album}》</span>
+</div>
+
+<style>
+  .song-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 7rem;
+    padding: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  .song-cover::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 75%;
+    aspect-ratio: 1;
+    right: -30%;
+    top: -12%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 3px, var(--dark-line) 3px 4px);
+    opacity: 0.55;
+  }
+  strong {
+    font: 700 1.18rem/1.12 var(--font-body);
+    margin-bottom: 0.55em;
+  }
+  .artist, .album {
+    font: 500 0.75rem/1.45 var(--font-ui);
+  }
+  .album { color: var(--dark-muted); }
+  .large {
+    min-height: clamp(12rem, 25vw, 19rem);
+    padding: clamp(1.4rem, 4vw, 3rem);
+    margin-bottom: 2rem;
+  }
+  .large strong { font-size: clamp(2rem, 5vw, 3.75rem); }
+  .large .artist, .large .album { font-size: 0.95rem; }
+  @media (max-width: 620px) {
+    .song-cover:not(.large) {
+      flex-flow: row wrap;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 0.2em 0.55em;
+      min-height: 0;
+      padding: 0.55rem 0.8rem;
+    }
+    .song-cover:not(.large) strong { margin: 0; font-size: 0.95rem; }
+  }
+</style>

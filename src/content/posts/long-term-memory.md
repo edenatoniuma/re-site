@@ -5,6 +5,10 @@ summary: 一次对话结束后，哪些内容值得留下？从完整对话轮�
 tags: [Agent, 长期记忆, 后端]
 draft: false
 cover:
+  song:
+    title: "Hoarfrost Night in November"
+    artist: "Oliver Scheffner"
+    album: "The Magic of Winter: Enchanting Music for a Romantic Winter"
   kind: trace
   colorA: "#141110"
   colorB: "#e2562b"

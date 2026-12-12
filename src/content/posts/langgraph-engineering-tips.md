@@ -5,6 +5,10 @@ summary: 从输入数据、消息压缩、子图线程到 checkpoint 清理，�
 tags: [LangGraph, Agent, 后端]
 draft: false
 cover:
+  song:
+    title: "MASOCHIST"
+    artist: "Zior Park"
+    album: "A BLOODSUCKER"
   kind: pipeline
   colorA: "#1a1208"
   colorB: "#c98a2b"

@@ -1,4 +1,5 @@
 ---
+import SongCover from "./SongCover.astro";
 import { formatDate } from '../utils/format';
 import type { CollectionEntry } from 'astro:content';
 import { thumbnailFrames } from '../utils/thumbnailFrames';
@@ -24,13 +25,17 @@ const month = `${post.data.date.getFullYear()}.${String(post.data.date.getMonth(
       </p>
       <p class="entry-summary">{post.data.summary}</p>
     </div>
-    <div
-      class="entry-thumb cover"
-      style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}
-      aria-hidden="true"
-    >
-      <pre data-thumbnail={cover.kind}>{thumbnailFrames[cover.kind](0)}</pre>
-    </div>
+    {cover.song ? (
+      <SongCover {cover} song={cover.song} />
+    ) : (
+      <div
+        class="entry-thumb cover"
+        style={`--cover-a:${cover.colorA};--cover-b:${cover.colorB}`}
+        aria-hidden="true"
+      >
+        <pre data-thumbnail={cover.kind}>{thumbnailFrames[cover.kind](0)}</pre>
+      </div>
+    )}
   </a>
 </article>
 

@@ -4,6 +4,10 @@ date: 2024-12-18
 summary: 还没有进行数据增强，我觉得应该先跑几轮试试水
 tags: [碎碎念]
 cover:
+  song:
+    title: "I Can't Stop The Rain"
+    artist: "KISS"
+    album: "IKONS"
   kind: trace
   colorA: "#141110"
   colorB: "#c98a2b"

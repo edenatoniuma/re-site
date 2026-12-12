@@ -5,6 +5,10 @@ summary: Agent 配置发布后，新请求如何使用新图，旧请求如何�
 tags: [Agent, LangGraph, 后端]
 draft: false
 cover:
+  song:
+    title: "And I Love You So"
+    artist: "AK-69"
+    album: "THE CARTEL FROM STREETS"
   kind: release
   colorA: "#101418"
   colorB: "#3d7d5c"

@@ -4,6 +4,10 @@ date: 2026-05-19T16:04:59+08:00
 summary: 它必须守住的不变量是什么
 tags: [碎碎念]
 cover:
+  song:
+    title: "Baby if,"
+    artist: "Fayray"
+    album: "Genuine"
   kind: tenant
   colorA: "#141110"
   colorB: "#c98a2b"

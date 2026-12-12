@@ -4,6 +4,10 @@ date: 2026-05-15T09:59:30+08:00
 summary: 目的：提取出asr模型识别结果里面疑似热词的内容，最后将这些提取出来的目标内容进行验证标记
 tags: [碎碎念]
 cover:
+  song:
+    title: "Easy Money"
+    artist: "Karmin"
+    album: "Leo Rising"
   kind: pipeline
   colorA: "#141110"
   colorB: "#c98a2b"
