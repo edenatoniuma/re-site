@@ -6,6 +6,10 @@ tags: [Agent, 工作流, FestiMoment]
 project: FestiMoment
 draft: false
 cover:
+  song:
+    title: "雷雨通勤（We Lost The Cloud）"
+    artist: "咸空气乐队"
+    album: "咸空气"
   kind: pipeline
   colorA: "#1a1208"
   colorB: "#c98a2b"

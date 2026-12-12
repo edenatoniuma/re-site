@@ -6,6 +6,10 @@ tags: [Agent, 可观测性, ShopChief]
 project: ShopChief
 draft: false
 cover:
+  song:
+    title: "Race For The Prize"
+    artist: "The Flaming Lips"
+    album: "The Soft Bulletin"
   kind: trace
   colorA: "#141110"
   colorB: "#e2562b"

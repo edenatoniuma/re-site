@@ -6,6 +6,10 @@ tags: [后端, Agent, 多租户]
 project: 云通达
 draft: false
 cover:
+  song:
+    title: "Jóhannsson: Flight From The City"
+    artist: "Jóhann Jóhannsson / Yuki Numata Resnick"
+    album: "Orphée"
   kind: tenant
   colorA: "#0f1414"
   colorB: "#2f6f73"

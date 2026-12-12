@@ -6,6 +6,10 @@ tags: [部署, Agent, ShopChief]
 project: ShopChief
 draft: false
 cover:
+  song:
+    title: "Dead In The Water (Live At RTÉ 2FM Studios, Dublin)"
+    artist: "Noel Gallagher's High Flying Birds / Noel Gallagher"
+    album: "Who Built The Moon?"
   kind: release
   colorA: "#101418"
   colorB: "#3d7d5c"
