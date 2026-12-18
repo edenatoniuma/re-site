@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Side from '../components/Side.astro';
+import { demos } from '../data/demos';
 import { getCollection } from 'astro:content';
 import { sortPosts } from '../utils/format';
 
 const allPosts = sortPosts(await getCollection('posts'));
 const posts = allPosts.slice(0, 5);
-const demoTotal = (await getCollection('demos')).length;
 ---
 
 <Base>
@@ -35,7 +35,7 @@ const demoTotal = (await getCollection('demos')).length;
       {posts.map((post) => <Entry post={post} />)}
     </main>
 
-    <Side posts={allPosts} demoTotal={demoTotal} />
+    <Side posts={allPosts} demoTotal={demos.length} />
   </div>
 </Base>
 

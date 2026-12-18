@@ -1,11 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { demos } from '../../data/demos';
 
-const demos = (await getCollection('demos')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const tags = ['全部', ...new Set(demos.flatMap((demo) => demo.data.tags))];
+const tags = ['全部', ...new Set(demos.flatMap((demo) => demo.tags))];
 ---
 
 <Base
@@ -41,8 +38,8 @@ const tags = ['全部', ...new Set(demos.flatMap((demo) => demo.data.tags))];
           <a
             class="card"
             href={`/demos/${demo.id}/`}
-            data-tags={demo.data.tags.join('|')}
-            aria-label={`${demo.data.title}，打开演示`}
+            data-tags={demo.tags.join('|')}
+            aria-label={`${demo.title}，打开演示`}
           >
             <div class="thumb">
               <iframe
@@ -55,9 +52,9 @@ const tags = ['全部', ...new Set(demos.flatMap((demo) => demo.data.tags))];
             </div>
             <div class="meta">
               <span class="idx">{String(index + 1).padStart(2, '0')}</span>
-              <span class="title">{demo.data.title}</span>
+              <span class="title">{demo.title}</span>
               <span class="tags">
-                {demo.data.tags.map((tag) => (
+                {demo.tags.map((tag) => (
                   <span>{tag}</span>
                 ))}
               </span>
